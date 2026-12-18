@@ -1,6 +1,6 @@
 // Recurve-Werkstatt: Offline-Cache
 // Bei jeder Änderung an den Dateien VERSION erhöhen, damit Handys die neue Fassung laden.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'recurve-' + VERSION;
 const FILES = [
   './',

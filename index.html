@@ -17,23 +17,33 @@
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1217);--ink:light-dark(#13161a,#e9edf2);--mute:light-dark(#5a6470,#9aa6b3);--line:light-dark(#dfe3e8,#283039);--panel:light-dark(#f3f6fa,#161c23);--blue:light-dark(#0f5fb8,#2a6fc4);--gold:#f6c90e;--red:light-dark(#d1242a,#ff5a5f);--ok:light-dark(#1d7f4e,#4cc98a)}
+</style>
+
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1217);--ink:light-dark(#13161a,#e9edf2);--mute:light-dark(#56606c,#9aa6b3);--line:light-dark(#dfe3e8,#2a323b);--panel:light-dark(#f3f6fa,#161c23);--blue:light-dark(#0f5fb8,#3b82d6);--gold:#f6c90e;--red:light-dark(#c8202a,#ff6b70);--ok:light-dark(#1d7f4e,#4cc98a);--skin:light-dark(#e9c7a8,#b98f6e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0 0 .4em}
 h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
+a{color:var(--blue)}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .scroll{overflow-x:auto}
 label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:0 0 4px}
-input,select{width:100%;font:16px Barlow,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{width:100%;font:16px Barlow,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button{font:600 15px Barlow,sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .note{font-size:14px;color:var(--mute)}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px 16px}
-.big{font:700 clamp(40px,6vw,64px)/1 "Barlow Condensed",sans-serif}
+.big{font:700 clamp(40px,6vw,60px)/1 "Barlow Condensed",sans-serif}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card .res{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.fig{margin:12px 0 4px;max-width:460px}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.fig text{font-family:Barlow,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -52,7 +62,7 @@ header nav a:hover{background:rgba(255,255,255,.22)}
     <h1>Recurve-Werkstatt</h1>
     <p>Rechner und Anleitung für das eigene Recurve-Setup. Läuft auch ohne Netz, alle Eingaben bleiben auf diesem Gerät gespeichert.</p>
     <nav class="scroll" aria-label="Bereiche">
-      <a href="#spine">Spinewert</a><a href="#masse">Körper und Bogen</a><a href="#pfeil">Pfeil bauen</a><a href="#anleitung">Anleitung</a><a href="#sichern">Sichern</a><a href="#hinweise">Hinweise</a>
+      <a href="#spine">Spinewert</a><a href="#masse">Körper und Bogen</a><a href="#pfeil">Pfeil bauen</a><a href="#anleitung">Anleitung</a><a href="#setup">Mein Setup</a><a href="#sichern">Sichern</a><a href="#quellen">Quellen</a>
     </nav>
   </div>
 </header>
@@ -71,20 +81,21 @@ header nav a:hover{background:rgba(255,255,255,.22)}
 .bars{margin-top:22px;display:grid;gap:8px}
 .bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
 .bar .t{height:12px;background:var(--panel);border-radius:6px;position:relative;overflow:hidden}
-.bar .t i{position:absolute;top:0;bottom:0;border-radius:6px}
+.bar .t i{position:absolute;top:0;bottom:0;left:0;border-radius:6px}
 .bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 </style>
 <section id="spine" class="band">
   <div class="wrap grid">
     <div>
       <h2>Welcher Spine passt zu meinem Setup?</h2>
-      <p class="note">Richtwert für Carbonpfeile und Holzpfeile. Die Feinabstimmung erfolgt immer mit dem Blankschafttest.</p>
+      <p class="note">Startwert für die Pfeilwahl nach dem Prinzip der Easton-Auswahltabellen: Aus Zuggewicht, Pfeillänge und Spitzengewicht wird ein „effektives Zuggewicht“ gebildet. Den letzten Feinschliff bringt immer der Blankschafttest.</p>
       <div class="fields">
         <div><label for="sFinger">Zuggewicht auf den Fingern (lbs)</label><input id="sFinger" type="number" step="0.5" min="10" max="70" inputmode="decimal">
           <div class="link"><span id="sFingerLink"></span></div></div>
-        <div><label for="sLen">Pfeillänge (Zoll)</label><input id="sLen" type="number" step="0.25" min="22" max="34" inputmode="decimal">
+        <div><label for="sLen">Pfeillänge Nockgrund bis Schaftende (Zoll)</label><input id="sLen" type="number" step="0.25" min="22" max="34" inputmode="decimal">
           <div class="link"><span id="sLenLink"></span></div></div>
-        <div><label for="sPoint">Spitzengewicht (grain)</label><input id="sPoint" type="number" step="5" min="40" max="300" inputmode="numeric"></div>
+        <div><label for="sPoint">Spitzengewicht inkl. Insert (grain)</label><input id="sPoint" type="number" step="5" min="40" max="300" inputmode="numeric"></div>
+        <div><label for="sLimb">Wurfarme</label><select id="sLimb"><option value="0">Carbon / Wettkampf</option><option value="-5">Holz/Glas (Einsteiger)</option></select></div>
         <div><label for="sType">Bogentyp</label><select id="sType"><option value="1">Recurve</option><option value="0.95">Hybrid</option><option value="0.9">Langbogen</option></select></div>
         <div><label for="sString">Sehnenmaterial</label><select id="sString"><option value="0">Dacron (dehnbar)</option><option value="3">Fast Flight, 8125 o. ä. (dehnarm)</option></select></div>
       </div>
@@ -102,25 +113,24 @@ header nav a:hover{background:rgba(255,255,255,.22)}
         </svg>
         <div class="facts">
           <div><span class="note">Empfohlener Bereich (Carbon)</span><b id="oRange">–</b></div>
-          <div><span class="note">Holzpfeile, Spine bei 28"</span><b id="oWood">–</b></div>
+          <div><span class="note">Holzpfeile, Spine in lbs bei 28"</span><b id="oWood">–</b></div>
           <div><span class="note">Effektives Zuggewicht</span><b id="oEff">–</b></div>
         </div>
       </div>
       <div class="bars" id="oBars" aria-label="Zusammensetzung des effektiven Zuggewichts"></div>
-      <p class="note">Je höher das effektive Zuggewicht, desto steifer muss der Pfeil sein, also desto kleiner der Carbon-Spinewert.</p>
+      <p class="note">Je höher das effektive Zuggewicht, desto steifer muss der Pfeil sein, also desto kleiner der Carbon-Spinewert. Liegen Sie zwischen zwei Werten, empfiehlt Easton für Recurve den weicheren.</p>
     </div>
   </div>
 </section>
 
 <style>
 #masse{background:var(--panel)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:18px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px}
-.card .res{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:18px}
 .card .res .big{color:var(--blue)}
 .scale{display:flex;gap:4px;margin-top:10px}
 .scale span{flex:1;text-align:center;padding:8px 0;border-radius:6px;background:var(--panel);font-weight:600;font-size:14px}
 .scale span.on{background:var(--gold);color:#111}
+.warnbox{margin-top:10px;padding:10px 12px;border-radius:8px;background:light-dark(#fdecec,#3a1d1f);color:var(--ink);font-size:14px}
 </style>
 <section id="masse" class="band">
   <div class="wrap">
@@ -130,13 +140,15 @@ header nav a:hover{background:rgba(255,255,255,.22)}
         <h3>Auszugslänge</h3>
         <div class="fields">
           <div><label for="mSpan">Armspannweite (cm)</label><input id="mSpan" type="number" step="1" min="120" max="230" inputmode="numeric"></div>
+          <div><label for="mDl">Gemessen mit Messpfeil, AMO (Zoll, optional)</label><input id="mDl" type="number" step="0.25" min="20" max="34" inputmode="decimal" placeholder="leer = aus Spannweite"></div>
         </div>
-        <div class="res"><span class="note">Auszugslänge nach AMO</span><div class="big" id="oAmo">–</div>
+        <div id="figSpan"></div>
+        <div class="res"><span class="note" id="oAmoSrc">Auszugslänge nach AMO</span><div class="big" id="oAmo">–</div>
           <p class="note" id="oAmoTxt"></p></div>
       </div>
       <div class="card">
         <h3>Bogenlänge</h3>
-        <p class="note" style="margin-top:0">Empfehlung für Recurvebögen nach AMO-Auszugslänge.</p>
+        <p class="note" style="margin-top:0">Richtwerte für Recurvebögen nach AMO-Auszugslänge. Ein 25"-Mittelteil ergibt mit kurzen Wurfarmen 66", mit mittleren 68" und mit langen 70".</p>
         <div class="scale" id="oBowScale"></div>
         <div class="res"><span class="note">Empfohlen</span><div class="big" id="oBow">–</div><p class="note" id="oBowTxt"></p></div>
       </div>
@@ -144,9 +156,10 @@ header nav a:hover{background:rgba(255,255,255,.22)}
         <h3>Zuggewicht auf den Fingern</h3>
         <div class="fields">
           <div><label for="mMark">Aufdruck Wurfarme (lbs bei 28")</label><input id="mMark" type="number" step="1" min="10" max="60" inputmode="numeric"></div>
-          <div><label for="mRate">Zunahme je Zoll (lbs)</label><input id="mRate" type="number" step="0.1" min="1" max="3.5" inputmode="decimal"></div>
+          <div><label for="mRiser">Mittelteil-Länge</label><select id="mRiser"><option value="2">23"</option><option value="0">25" (Standard)</option><option value="-2">27"</option></select></div>
+          <div><label for="mRate">Zunahme je Zoll Auszug (lbs)</label><input id="mRate" type="number" step="0.1" min="1.5" max="3" inputmode="decimal"></div>
         </div>
-        <div class="res"><span class="note">Bei Ihrer Auszugslänge</span><div class="big" id="oFinger">–</div><p class="note" id="oFingerTxt"></p></div>
+        <div class="res"><span class="note">Bei Ihrer Auszugslänge</span><div class="big" id="oFinger">–</div><p class="note" id="oFingerTxt"></p><div id="oFingerWarn"></div></div>
       </div>
     </div>
   </div>
@@ -173,12 +186,12 @@ header nav a:hover{background:rgba(255,255,255,.22)}
           <div><label for="pPoint">Spitze (grain)</label><input id="pPoint" type="number" step="5" min="40" max="300" inputmode="numeric"></div>
           <div><label for="pIns">Insert (grain)</label><input id="pIns" type="number" step="1" min="0" max="80" inputmode="numeric"></div>
           <div><label for="pNock">Nocke (grain)</label><input id="pNock" type="number" step="1" min="0" max="30" inputmode="numeric"></div>
-          <div><label for="pVane">Federn: Anzahl × grain</label>
+          <div><label for="pVaneN">Federn: Anzahl × grain</label>
             <div style="display:flex;gap:8px"><input id="pVaneN" type="number" step="1" min="0" max="6" aria-label="Anzahl Federn"><input id="pVaneW" type="number" step="0.5" min="0" max="20" aria-label="Gewicht je Feder in grain"></div></div>
         </div>
         <div class="res" style="display:flex;gap:28px;flex-wrap:wrap">
           <div><span class="note">Pfeilgewicht</span><div class="big" id="oWeight">–</div></div>
-          <div><span class="note">GPP (grain pro lbs)</span><div class="big" id="oGpp">–</div></div>
+          <div><span class="note">GPP (grain pro lbs auf den Fingern)</span><div class="big" id="oGpp">–</div></div>
         </div>
         <div class="gpp"><div class="t"><div class="m" id="oGppM"></div></div>
           <div class="lbl"><span>3</span><span>5</span><span>7</span><span>11</span></div>
@@ -193,7 +206,7 @@ header nav a:hover{background:rgba(255,255,255,.22)}
         </div>
         <svg class="arrow" id="oArrow" viewBox="0 0 400 60" aria-label="Pfeil mit Mitte und Schwerpunkt"></svg>
         <div class="res"><span class="note">FOC</span><div class="big" id="oFoc">–</div><p class="note" id="oFocTxt"></p></div>
-        <p class="note">Schwerpunkt bestimmen: Fertigen Pfeil mit Spitze auf einer Messerklinge ausbalancieren und den Abstand zum Nockgrund messen.</p>
+        <p class="note">Schwerpunkt bestimmen: Fertigen Pfeil mit Spitze auf einer Messerklinge ausbalancieren und den Abstand zum Nockgrund messen. FOC = (Schwerpunkt − halbe Länge) ÷ Länge × 100.</p>
       </div>
     </div>
   </div>
@@ -207,14 +220,17 @@ header nav a:hover{background:rgba(255,255,255,.22)}
 .phases{display:flex;gap:8px;margin:20px 0}
 .phases button{flex:none}
 .phases button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pintro{max-width:75ch;margin:0 0 14px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
 .steps li.done{background:var(--panel)}
 .steps li.done h3{text-decoration:line-through;text-decoration-color:var(--mute)}
 .steps input[type=checkbox]{width:28px;height:28px;min-height:0;accent-color:var(--blue);margin:6px 0 0 6px}
 .steps h3{font-size:21px;margin:0 0 4px}
-.steps p{margin:0}
+.steps p{margin:0 0 6px;max-width:72ch}
+.steps .ok{color:var(--ok)}
 .steps .warn{color:var(--red);font-weight:600}
+.steps .tag{font-weight:700}
 </style>
 <section id="anleitung" class="band">
   <div class="wrap">
@@ -223,9 +239,35 @@ header nav a:hover{background:rgba(255,255,255,.22)}
       <div class="prog"><span class="note" id="oProg">0 von 0 erledigt</span><div class="t"><i id="oProgBar"></i></div></div>
     </div>
     <div class="phases scroll" role="tablist" id="phaseTabs"></div>
+    <p class="pintro" id="phaseIntro"></p>
     <ol class="steps" id="stepList"></ol>
     <p class="note" id="stepSrc" style="margin-top:12px"></p>
     <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button id="resetSteps" type="button">Häkchen dieser Phase zurücksetzen</button></div>
+  </div>
+</section>
+
+<style>
+#setup{background:var(--panel)}
+#setup textarea{min-height:110px;resize:vertical}
+</style>
+<section id="setup" class="band">
+  <div class="wrap">
+    <h2>Mein Setup: Einstellungen festhalten</h2>
+    <p class="note" style="max-width:70ch">Tragen Sie hier die Werte ein, mit denen Ihr Bogen gut schießt. Nach einem Sehnen- oder Wurfarmwechsel ist das Setup damit schnell wiederhergestellt.</p>
+    <div class="card" style="margin-top:14px">
+      <div class="fields">
+        <div><label for="uDate">Stand vom</label><input id="uDate" type="date"></div>
+        <div><label for="uBrace">Standhöhe (cm)</label><input id="uBrace" type="number" step="0.1" inputmode="decimal"></div>
+        <div><label for="uTop">Tiller oben (mm)</label><input id="uTop" type="number" step="0.5" inputmode="decimal"></div>
+        <div><label for="uBot">Tiller unten (mm)</label><input id="uBot" type="number" step="0.5" inputmode="decimal"></div>
+        <div><label for="uNock">Nockpunkt über Waagerechte (mm)</label><input id="uNock" type="number" step="0.5" inputmode="decimal"></div>
+        <div><label for="uTwist">Sehnen-Verdrehungen</label><input id="uTwist" type="number" step="1" inputmode="numeric"></div>
+        <div><label for="uBolts">Wurfarmschrauben (z. B. Umdrehungen aus Anschlag)</label><input id="uBolts" type="text"></div>
+        <div><label for="uButton">Buttonfeder / Einstellung</label><input id="uButton" type="text"></div>
+      </div>
+      <div style="margin-top:14px"><label for="uNotes">Visiermarken je Distanz, Pfeile, Bemerkungen</label><textarea id="uNotes"></textarea></div>
+      <p class="note" id="uTiller"></p>
+    </div>
   </div>
 </section>
 
@@ -249,20 +291,25 @@ header nav a:hover{background:rgba(255,255,255,.22)}
   </div>
 </section>
 
+
+
 <style>
-#hinweise{background:var(--panel)}
-#hinweise ul{margin:0;padding-left:1.2em;max-width:75ch}
-#hinweise li{margin-bottom:6px}
+#quellen ul{margin:0;padding-left:1.2em;max-width:80ch}
+#quellen li{margin-bottom:6px}
 </style>
-<section id="hinweise" class="band">
+<section id="quellen" class="band">
   <div class="wrap">
-    <h2>Grenzen der Rechner</h2>
+    <h2>Quellen und Grenzen der Rechner</h2>
     <ul>
-      <li>Der Spinewert ist eine Näherung aus Faustregeln: etwa 5 lbs effektives Zuggewicht je Zoll Pfeillänge über 28", etwa 3 lbs je 25 grain Spitzengewicht über 100 grain, ein Abschlag für Hybrid- und Langbögen und ein Zuschlag für dehnarme Sehnen. Herstellertabellen (z. B. Easton, Skylon) und der Blankschafttest haben Vorrang.</li>
-      <li>Auszugslänge nach AMO = Armspannweite ÷ 2,5. Die gemessene Länge bis zum Druckpunkt im Griff liegt etwa 1,75" darunter. Am genauesten misst man beim Ausziehen mit einem Messpfeil im Verein.</li>
-      <li>Zuggewicht: Wurfarme sind auf 28" AMO-Auszug angegeben (bei ILF meist mit 25"-Mittelteil). Pro Zoll mehr kommen rund 2 lbs hinzu. Ein Mittelteil mit anderer Länge verschiebt den Wert, genau misst nur eine Bogenwaage.</li>
-      <li>GPP und FOC: Die Bereiche sind gebräuchliche Faustregeln. Die Mindestvorgaben des Bogenherstellers gelten immer.</li>
-      <li>Die Anleitung ersetzt keine Einweisung durch einen Trainer. Gerade der Schussablauf lässt sich am Anfang ohne Blick von außen kaum korrekt erlernen.</li>
+      <li><b>Spinewert:</b> Anpassungen nach der Easton-Auswahltabelle für Zielpfeile: je 25 grain Spitze über 100 grain +3 lbs, darunter −3 lbs; Holz/Glas-Einsteigerwurfarme −5 lbs. Pfeillänge mit etwa 5 lbs je Zoll über 28" sowie Bogentyp und Sehne sind eigene Näherungen. Die Zuordnung zum Spinewert ist eine an die Easton-Tabelle angelehnte Näherung (28 000 ÷ effektives Zuggewicht). Herstellertabellen und der Blankschafttest haben Vorrang.</li>
+      <li><b>Auszugslänge:</b> AMO-Auszug = Armspannweite ÷ 2,5 (Faustregel). AMO bzw. ATA misst bis zum Druckpunkt im Griff plus 1¾". Am genauesten ist das Ausmessen mit Messpfeil im Verein.</li>
+      <li><b>Zuggewicht:</b> ILF-Wurfarme sind meist auf einem 25"-Mittelteil bei 28" Auszug angegeben. Pro Zoll mehr Auszug etwa +2 lbs (Herstellerangaben nennen 2 bis 2½ lbs). Ein 23"-Mittelteil ergibt etwa +2 lbs, ein 27"-Mittelteil etwa −2 lbs. Aufgedruckte Werte sind auf 5 lbs gerundet und können einige Pfund abweichen. Genau misst nur eine Bogenwaage.</li>
+      <li><b>Bogenlänge:</b> 66" bis 26½" Auszug, 68" zwischen 26½" und 29", 70" ab 29" (Archery360 / Hoyt). Die Stufe 72" ab 31" ist eine eigene Ergänzung.</li>
+      <li><b>Mindestpfeilgewicht:</b> Hoyt schreibt für Recurves mindestens 5 grain je lb Spitzenzuggewicht vor, sonst erlischt die Garantie. Viele Bogenbauer traditioneller Bögen verlangen mehr. Die Vorgabe Ihres Herstellers gilt.</li>
+      <li><b>FOC:</b> Easton nennt für Zielpfeile etwa 7 bis 15 % in der Halle und 10 bis 15 % im Freien.</li>
+      <li><b>Einstellung und Tuning:</b> Easton Arrow Tuning and Maintenance Guide (Standhöhe, Nockpunkt, Centershot, Blankschafttest). Schussablauf angelehnt an das World Archery Coach's Manual (Entry Level).</li>
+      <li><b>Zuggewicht für Einsteiger:</b> Für erwachsene Anfänger werden im Recurvebereich meist etwa 20 bis 30 lbs auf den Fingern empfohlen.</li>
+      <li>Die Anleitung ersetzt keine Einweisung durch einen Trainer. Gerade der Schussablauf lässt sich ohne Blick von außen kaum korrekt erlernen.</li>
     </ul>
   </div>
 </section>
@@ -271,67 +318,140 @@ header nav a:hover{background:rgba(255,255,255,.22)}
 {
 const $=id=>document.getElementById(id);
 const KEY='recurve-werkstatt-v1';
-const defaults={mSpan:192,mMark:40,mRate:2,sFinger:44,sLen:29.5,sPoint:100,sType:'1',sString:'0',pGpi:8.5,pLen:29.5,pPoint:100,pIns:10,pNock:9,pVaneN:3,pVaneW:5,fLen:75,fBal:43,linkF:true,linkL:true,phase:0,done:{}};
+const defaults={mSpan:192,mDl:'',mMark:40,mRiser:'0',mRate:2,sFinger:44,sLen:29.5,sPoint:100,sLimb:'-5',sType:'1',sString:'0',pGpi:8.5,pLen:29.5,pPoint:100,pIns:10,pNock:9,pVaneN:3,pVaneW:5,fLen:75,fBal:43,uDate:'',uBrace:'',uTop:'',uBot:'',uNock:'',uTwist:'',uBolts:'',uButton:'',uNotes:'',linkF:true,linkL:true,phase:0,done2:{}};
 let st={...defaults};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st={...defaults,...s,done:{...(s.done||{})}}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){st={...defaults,...s,done2:{...(s.done2||{})}};delete st.done}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)?v:NaN};
 const f1=x=>x.toLocaleString('de-DE',{maximumFractionDigits:1,minimumFractionDigits:1});
 const f0=x=>Math.round(x).toLocaleString('de-DE');
-const fields=['mSpan','mMark','mRate','sFinger','sLen','sPoint','sType','sString','pGpi','pLen','pPoint','pIns','pNock','pVaneN','pVaneW','fLen','fBal'];
-fields.forEach(id=>{$(id).value=st[id]});
+const fields=['mSpan','mDl','mMark','mRiser','mRate','sFinger','sLen','sPoint','sLimb','sType','sString','pGpi','pLen','pPoint','pIns','pNock','pVaneN','pVaneW','fLen','fBal','uDate','uBrace','uTop','uBot','uNock','uTwist','uBolts','uButton','uNotes'];
+fields.forEach(id=>{$(id).value=st[id]??''});
 
+/* ---------- Erklärgrafiken ---------- */
+const T=(x,y,s,o='')=>`<text x="${x}" y="${y}" font-size="12" fill="currentColor" ${o}>${s}</text>`;
+const AR=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
+const dim=(x1,y1,x2,y2,c='currentColor')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.5" marker-start="url(#ah)" marker-end="url(#ah)" style="color:${c}"/>`;
+const target=(cx,cy,r)=>[[1,'#fff'],[.8,'#1b1b1b'],[.6,'#1e8fd6'],[.4,'#e3262d'],[.2,'#f6c90e']].map(([f,c])=>`<circle cx="${cx}" cy="${cy}" r="${r*f}" fill="${c}" ${f==1?'stroke="#b9c0c8"':''}/>`).join('');
+const face=`<path d="M40 150 C30 120 28 70 50 40 C70 14 104 12 116 34 C120 44 120 56 122 64 L134 84 C136 88 132 90 128 90 L126 98 C130 102 128 106 124 106 L124 112 C126 120 122 126 114 128 C104 130 92 126 84 132 L80 150Z" fill="var(--skin)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="104" cy="58" r="3" fill="var(--ink)"/><path d="M112 113 L122 112" stroke="var(--ink)" stroke-width="1.5"/>`;
+const FIG={
+stand:{c:'Stand von oben: Füße etwa schulterbreit, die Linie durch beide Füße und Schultern zeigt zur Scheibe (Rechtshänder, linke Seite zum Ziel).',s:`<svg viewBox="0 0 360 170" role="img" aria-label="Stand von oben">${AR}
+<line x1="40" y1="100" x2="300" y2="100" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 5"/>
+${target(320,100,32)}
+<ellipse cx="200" cy="100" rx="13" ry="28" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<ellipse cx="110" cy="100" rx="13" ry="28" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<ellipse cx="155" cy="100" rx="70" ry="16" fill="none" stroke="var(--mute)" stroke-width="1.5"/>
+${dim(110,52,200,52)}${T(108,42,'ca. schulterbreit')}
+${T(186,144,'vorderer Fuß')}${T(78,144,'hinterer Fuß')}${T(155,78,'Schultern',`fill="var(--mute)" text-anchor="middle"`)}
+${T(200,124,'Linie zum Ziel',`fill="var(--blue)"`)}</svg>`},
+brace:{c:'Standhöhe: Abstand vom tiefsten Punkt des Griffs (Druckpunkt) zur Sehne, im rechten Winkel zur Sehne gemessen. Tiller: Abstand von Sehne zu Wurfarmansatz, oben und unten.',s:`<svg viewBox="0 0 360 190" role="img" aria-label="Standhöhe und Tiller messen">${AR}
+<path d="M70 40 L88 40 L92 80 C100 88 100 100 92 108 L88 150 L70 150 C66 120 66 70 70 40Z" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<path d="M80 40 C120 30 170 18 214 10 C226 8 236 12 236 20" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+<path d="M80 150 C120 160 170 172 214 180 C226 182 236 178 236 170" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+<line x1="234" y1="16" x2="234" y2="174" stroke="var(--red)" stroke-width="2"/>
+${dim(96,95,232,95,'var(--blue)')}${T(118,88,'Standhöhe',`fill="var(--blue)" font-weight="600"`)}
+${dim(90,40,232,40,'var(--ok)')}${T(118,56,'Tiller oben',`fill="var(--ok)"`)}
+${dim(90,150,232,150,'var(--ok)')}${T(118,144,'Tiller unten',`fill="var(--ok)"`)}
+${T(244,98,'Sehne',`fill="var(--red)"`)}${T(8,98,'Griff')}</svg>`},
+nock:{c:'Nockpunkt: Der Pfeil liegt auf der Auflage, sein Nockende sitzt am Nockpunkt etwas über der Waagerechten. Dadurch zeigt der Pfeil leicht nach unten.',s:`<svg viewBox="0 0 360 180" role="img" aria-label="Nockpunkt setzen">${AR}
+<line x1="250" y1="8" x2="250" y2="172" stroke="var(--red)" stroke-width="2.5"/>
+<rect x="30" y="70" width="34" height="90" rx="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<rect x="64" y="118" width="28" height="5" fill="var(--ink)"/>
+<line x1="64" y1="120" x2="262" y2="120" stroke="var(--mute)" stroke-dasharray="5 4"/>
+<line x1="50" y1="117" x2="247" y2="101" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+<path d="M215 104 L232 97 L246 97 L230 105Z M215 104 L232 113 L246 111 L230 105Z" fill="var(--red)" opacity=".8"/>
+<rect x="246" y="90" width="8" height="6" fill="#c99a2e"/>
+${dim(276,120,276,98,'var(--blue)')}${T(284,114,'10–13 mm',`fill="var(--blue)" font-weight="600"`)}
+${T(100,142,'rechter Winkel zur Sehne',`fill="var(--mute)"`)}${T(244,80,'Nockpunkt',`text-anchor="end"`)}${T(260,30,'Sehne',`fill="var(--red)"`)}${T(20,60,'Mittelteil mit Auflage')}</svg>`},
+center:{c:'Centershot von hinten gesehen: Sehne mittig auf die Wurfarme ausrichten. Bei Rechtshändern liegt die Pfeilspitze 1,6 bis 3,2 mm links neben der Sehne.',s:`<svg viewBox="0 0 360 200" role="img" aria-label="Centershot einstellen">${AR}
+<path d="M180 10 L176 70 M180 190 L176 130" stroke="var(--mute)" stroke-width="10" stroke-linecap="round"/>
+<rect x="150" y="70" width="22" height="60" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<line x1="180" y1="6" x2="180" y2="194" stroke="var(--red)" stroke-width="2"/>
+<circle cx="174" cy="96" r="5" fill="var(--ink)"/><circle cx="174" cy="96" r="2" fill="var(--gold)"/>
+${dim(174,82,180,82,'var(--blue)')}
+${T(196,92,'Pfeilspitze knapp links',`fill="var(--blue)" font-weight="600"`)}${T(196,108,'der Sehne (1,6–3,2 mm)',`fill="var(--blue)"`)}
+${T(196,30,'Sehne',`fill="var(--red)"`)}${T(40,104,'Mittelteil')}${T(196,170,'Wurfarm-Mitte',`fill="var(--mute)"`)}</svg>`},
+grip:{c:'Sehnengriff: links mediterran (ein Finger über dem Pfeil, zwei darunter), rechts alle drei Finger unter dem Pfeil. Die Sehne liegt im ersten Fingergelenk.',s:`<svg viewBox="0 0 360 180" role="img" aria-label="Sehnengriff mediterran und drei unter">
+${[0,180].map((o,k)=>`<line x1="${o+90}" y1="10" x2="${o+90}" y2="170" stroke="var(--red)" stroke-width="2"/>
+<line x1="${o+20}" y1="${k?52:76}" x2="${o+100}" y2="${k?52:76}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+${(k?[72,98,124]:[52,100,126]).map(y=>`<rect x="${o+60}" y="${y-11}" width="70" height="22" rx="11" fill="var(--skin)" stroke="var(--ink)" stroke-width="1.2"/><line x1="${o+90}" y1="${y-11}" x2="${o+90}" y2="${y+11}" stroke="var(--ink)" stroke-dasharray="2 2"/>`).join('')}
+${T(o+20,176,k?'Drei unter':'Mediterran','font-weight="600"')}`).join('')}
+<text x="180" y="14" font-size="12" fill="currentColor" text-anchor="middle">Sehne im 1. Fingergelenk</text></svg>`},
+anchor:{c:'Ankerpunkte: links mit Visier (Zeigefinger unter dem Kinn, Sehne an Kinn und Nasenspitze), rechts intuitiv (Zeigefinger im Mundwinkel). Wichtig ist, immer denselben Punkt zu treffen.',s:`<svg viewBox="0 0 360 170" role="img" aria-label="Ankerpunkte Visier und intuitiv">
+<g>${face}<line x1="138" y1="10" x2="112" y2="160" stroke="var(--red)" stroke-width="2"/><rect x="66" y="128" width="58" height="16" rx="8" fill="var(--skin)" stroke="var(--ink)" stroke-width="1.2"/>${T(20,166,'Mit Visier','font-weight="600"')}</g>
+<g transform="translate(180,0)">${face}<rect x="80" y="98" width="44" height="13" rx="6.5" fill="var(--skin)" stroke="var(--ink)" stroke-width="1.2"/><line x1="114" y1="10" x2="114" y2="160" stroke="var(--red)" stroke-width="2"/>${T(20,166,'Intuitiv','font-weight="600"')}</g></svg>`},
+bare:{c:'Blankschafttest (Rechtshänder): Wo die unbefiederten Pfeile im Vergleich zur befiederten Gruppe einschlagen, zeigt die Korrektur.',s:`<svg viewBox="0 0 360 230" role="img" aria-label="Blankschafttest auswerten">
+${target(180,115,100)}
+${[[176,111],[184,113],[180,119]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#111" stroke="#fff"/>`).join('')}
+${[[180,48],[180,182],[110,115],[250,115]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#fff" stroke-width="3"/>`).join('')}
+<g font-size="12" fill="currentColor"><text x="180" y="12" text-anchor="middle">blank höher: Nockpunkt höher</text><text x="180" y="226" text-anchor="middle">blank tiefer: Nockpunkt tiefer</text>
+<text x="4" y="100">blank links:</text><text x="4" y="116">Pfeil zu steif</text><text x="290" y="100">blank rechts:</text><text x="290" y="116">Pfeil zu weich</text></g></svg>`},
+span:{c:'Armspannweite von Mittelfingerspitze zu Mittelfingerspitze messen. Geteilt durch 2,5 ergibt sie die ungefähre AMO-Auszugslänge in Zoll (bei cm-Messung zuerst durch 2,54 teilen).',s:`<svg viewBox="0 0 360 140" role="img" aria-label="Armspannweite messen">${AR}
+<circle cx="180" cy="34" r="14" fill="var(--skin)" stroke="var(--ink)"/>
+<path d="M180 48 L180 104 M180 104 L166 134 M180 104 L194 134" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+<path d="M30 62 L330 62" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+${dim(28,84,332,84,'var(--blue)')}${T(30,104,'Armspannweite',`fill="var(--blue)" font-weight="600"`)}${T(330,104,'÷ 2,5 = AMO-Auszug',`fill="var(--blue)" text-anchor="end"`)}</svg>`},
+pre:{c:'Ablauf in Phasen: Bogen anheben und leicht vorspannen, dann mit der Rückenmuskulatur in den Anker ziehen. Der Zugarm-Ellbogen liegt am Ende etwa auf Pfeilhöhe und in Verlängerung des Pfeils.',s:`<svg viewBox="0 0 360 150" role="img" aria-label="Zugarm in Verlängerung des Pfeils">${AR}
+<line x1="20" y1="80" x2="220" y2="80" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+<path d="M300 22 L318 80" fill="none" stroke="var(--skin)" stroke-width="18" stroke-linecap="round"/>
+<path d="M232 80 L318 80" fill="none" stroke="var(--skin)" stroke-width="16" stroke-linecap="round"/>
+<circle cx="230" cy="80" r="11" fill="var(--skin)" stroke="var(--ink)"/>
+<circle cx="318" cy="80" r="9" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+<line x1="20" y1="80" x2="350" y2="80" stroke="var(--blue)" stroke-dasharray="5 4"/>
+${T(340,116,'Ellbogen in Verlängerung des Pfeils',`fill="var(--blue)" text-anchor="end"`)}${T(20,64,'Pfeil')}${T(218,52,'Zughand im Anker',`text-anchor="end"`)}${T(290,14,'Schulter',`fill="var(--mute)" text-anchor="end"`)}</svg>`}
+};
+const fig=k=>FIG[k]?`<figure class="fig">${FIG[k].s}<figcaption>${FIG[k].c}</figcaption></figure>`:'';
+$('figSpan').innerHTML=fig('span');
+
+/* ---------- Rechner ---------- */
 const SPINES=[1500,1300,1200,1100,1000,900,800,700,600,550,500,450,400,350,340,300];
 const nearest=v=>SPINES.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);
 
 function calc(){
   fields.forEach(id=>{st[id]=$(id).value});
-  // Maße
-  const span=num('mSpan');
-  const amo=span/2.54/2.5;
+  const span=num('mSpan'),dl=num('mDl');
+  const measured=isFinite(dl)&&dl>0;
+  const amo=measured?dl:span/2.54/2.5;
   const real=amo-1.75;
   const arrowRec=real+1;
+  $('oAmoSrc').textContent=measured?'Auszugslänge nach AMO (gemessen)':'Auszugslänge nach AMO (aus Spannweite geschätzt)';
   if(isFinite(amo)){
     $('oAmo').textContent=f1(amo)+'"';
-    $('oAmoTxt').textContent=`Das sind ${f1(amo*2.54)} cm. Gemessen bis zum Druckpunkt im Griff etwa ${f1(real)}" (${f1(real*2.54)} cm). Empfohlene Pfeillänge mit Sicherheitszugabe: ca. ${f1(arrowRec)}" (${f1(arrowRec*2.54)} cm).`;
+    $('oAmoTxt').textContent=`Das sind ${f1(amo*2.54)} cm. Bis zum Druckpunkt im Griff etwa ${f1(real)}" (${f1(real*2.54)} cm). Pfeillänge mindestens ca. ${f1(arrowRec)}" (${f1(arrowRec*2.54)} cm), damit der Pfeil im Vollauszug noch etwa 1" (2,5 cm) vor der Auflage endet.`;
   }
-  const bows=[[66,0,26],[68,26,28],[70,28,30.5],[72,30.5,99]];
-  let rec=bows.find(b=>amo>=b[1]&&amo<b[2])||bows[0];
+  const bows=[[66,0,26.5],[68,26.5,29],[70,29,31],[72,31,99]];
+  const rec=bows.find(b=>amo>=b[1]&&amo<b[2])||bows[0];
   $('oBowScale').innerHTML=bows.map(b=>`<span class="${b===rec?'on':''}">${b[0]}"</span>`).join('');
   $('oBow').textContent=isFinite(amo)?rec[0]+'"':'–';
   const nearB=bows.some(b=>b[1]>0&&Math.abs(amo-b[1])<0.5);
-  $('oBowTxt').textContent=isFinite(amo)?(nearB?'Sie liegen an einer Grenze, die benachbarte Länge passt ebenfalls.':'Längere Bögen schießen sich bei langem Auszug ruhiger und fehlerverzeihender.'):'';
-  const mark=num('mMark'),rate=num('mRate');
-  const finger=mark+rate*(amo-28);
+  $('oBowTxt').textContent=isFinite(amo)?(nearB?'Sie liegen an einer Grenze, die benachbarte Länge passt ebenfalls. Bei langem Auszug ist der längere Bogen meist angenehmer, weil der Sehnenwinkel am Finger flacher bleibt.':'Längere Bögen schießen sich bei langem Auszug ruhiger und fehlerverzeihender.'):'';
+  const mark=num('mMark'),rate=num('mRate'),rs=parseFloat($('mRiser').value)||0;
+  const finger=mark+rs+rate*(amo-28);
   if(isFinite(finger)){
     $('oFinger').textContent=f1(finger)+' lbs';
-    const d=finger-mark;
-    $('oFingerTxt').textContent=`${d>=0?'+':''}${f1(d)} lbs gegenüber dem Aufdruck. Für Einsteiger gelten etwa 18 bis 26 lbs auf den Fingern als üblicher Startbereich.`;
+    $('oFingerTxt').textContent=`${finger-mark>=0?'+':''}${f1(finger-mark)} lbs gegenüber dem Aufdruck. Mit den Wurfarmschrauben lässt sich das Zuggewicht meist nur um wenige Pfund verstellen.`;
+    $('oFingerWarn').innerHTML=finger>30?`<div class="warnbox">Für erwachsene Einsteiger werden etwa 20 bis 30 lbs auf den Fingern empfohlen. Mit ${f1(finger)} lbs leidet die Technik, und das Verletzungsrisiko an Schulter und Ellbogen steigt. Leichtere Wurfarme sind die bessere Wahl.</div>`:'';
   }
-  // Kopplung Spine
-  const lnk=(flag,input,val,label,span)=>{
+  const lnk=(flag,input,val,span)=>{
     if(st[flag]&&isFinite(val)){$(input).value=(Math.round(val*4)/4);st[input]=$(input).value}
-    $(span).innerHTML=st[flag]?`Aus „Körper und Bogen“ übernommen`:`Manuell <button type="button" data-relink="${flag}">${label}</button>`;
+    $(span).innerHTML=st[flag]?`Aus „Körper und Bogen“ übernommen`:`Manuell <button type="button" data-relink="${flag}">Wieder koppeln</button>`;
   };
-  lnk('linkF','sFinger',finger,'Wieder koppeln','sFingerLink');
-  lnk('linkL','sLen',arrowRec,'Wieder koppeln','sLenLink');
-  // Spine
-  const F=num('sFinger'),L=num('sLen'),P=num('sPoint'),T=parseFloat($('sType').value),S=parseFloat($('sString').value);
-  const parts=[['Zuggewicht Finger',F],['Bogentyp',F*T-F],['Pfeillänge',5*(L-28)],['Spitzengewicht',3*(P-100)/25],['Sehne',S]];
+  lnk('linkF','sFinger',finger,'sFingerLink');
+  lnk('linkL','sLen',arrowRec,'sLenLink');
+  const F=num('sFinger'),L=num('sLen'),P=num('sPoint'),Tf=parseFloat($('sType').value),S=parseFloat($('sString').value),Lm=parseFloat($('sLimb').value);
+  const parts=[['Zuggewicht Finger',F],['Wurfarme',Lm],['Bogentyp',F*Tf-F],['Pfeillänge',5*(L-28)],['Spitzengewicht',3*(P-100)/25],['Sehne',S]];
   const eff=parts.reduce((a,p)=>a+p[1],0);
   if(isFinite(eff)&&eff>5){
     const sp=28000/eff;
-    const ns=nearest(sp);
-    $('tSpine').textContent=ns;
+    $('tSpine').textContent=nearest(sp);
     const lo=nearest(sp*0.92),hi=nearest(sp*1.08);
     $('oRange').textContent=lo===hi?String(lo):`${Math.min(lo,hi)} bis ${Math.max(lo,hi)}`;
     const w=Math.round(eff/5)*5;
     $('oWood').textContent=`${w-5} bis ${w} lbs`;
     $('oEff').textContent=f1(eff)+' lbs';
     const max=Math.max(...parts.map(p=>Math.abs(p[1])),1);
-    $('oBars').innerHTML=parts.map(p=>{const pc=Math.abs(p[1])/max*100,neg=p[1]<0;return `<div class="bar"><span>${p[0]}</span><span class="t"><i style="left:0;width:${pc}%;background:${neg?'var(--blue)':(p[0]==='Zuggewicht Finger'?'var(--gold)':'var(--red)')}"></i></span><span>${p[1]>0&&p[0]!=='Zuggewicht Finger'?'+':''}${f1(p[1])}</span></div>`}).join('');
+    $('oBars').innerHTML=parts.map(p=>{const pc=Math.abs(p[1])/max*100,base=p[0]==='Zuggewicht Finger';return `<div class="bar"><span>${p[0]}</span><span class="t"><i style="width:${pc}%;background:${base?'var(--gold)':p[1]<0?'var(--blue)':'var(--red)'}"></i></span><span>${p[1]>0&&!base?'+':''}${f1(p[1])}</span></div>`}).join('');
   }
-  // Pfeilgewicht
   const tot=num('pGpi')*num('pLen')+num('pPoint')+num('pIns')+num('pNock')+num('pVaneN')*num('pVaneW');
   if(isFinite(tot)){
     $('oWeight').textContent=f0(tot)+' gr';
@@ -339,16 +459,15 @@ function calc(){
     if(isFinite(gpp)){
       $('oGpp').textContent=f1(gpp);
       $('oGppM').style.left=Math.max(0,Math.min(100,(gpp-3)/8*100))+'%';
-      $('oGppTxt').textContent=gpp<5?'Zu leicht. Unter etwa 5 GPP droht eine Belastung ähnlich einem Leerschuss. Schwerere Spitze oder schwererer Schaft nötig.':gpp<7?'Leichter, schneller Pfeil. Prüfen Sie die Mindestvorgabe des Bogenherstellers.':'Robuster Bereich, schont den Bogen und fliegt ruhig.';
+      $('oGppTxt').textContent=gpp<5?`Zu leicht. Unter 5 grain je lb verbieten Hersteller wie Hoyt den Einsatz, weil die Belastung einem Leerschuss nahekommt. Mindestens ${f0(5*F)} grain nötig.`:gpp<7?'Zulässig nach der 5-GPP-Regel, aber leicht und schnell. Prüfen Sie die Vorgabe Ihres Bogenherstellers, manche verlangen mehr.':'Robuster Bereich: schont den Bogen, fliegt ruhig und ist leiser.';
       $('oGppTxt').style.color=gpp<5?'var(--red)':'';
     }
   }
-  // FOC
   const fl=num('fLen'),fb=num('fBal');
   if(isFinite(fl)&&isFinite(fb)&&fl>0){
     const foc=(fb-fl/2)/fl*100;
     $('oFoc').textContent=f1(foc)+' %';
-    $('oFocTxt').textContent=foc<7?'Eher hecklastig. Eine schwerere Spitze erhöht den FOC.':foc<=15?'Im üblichen Bereich für Recurve auf Scheibe (etwa 7 bis 15 %).':'Stark vorderlastig. Stabil, verliert aber auf weite Distanzen mehr Höhe.';
+    $('oFocTxt').textContent=foc<7?'Eher hecklastig. Unter etwa 7 % fliegen Pfeile im Wind unruhiger. Eine schwerere Spitze erhöht den FOC.':foc<10?'Im Bereich für die Halle (Easton: 7 bis 15 %). Für draußen sind 10 bis 15 % günstiger.':foc<=15?'Im empfohlenen Bereich für Zielpfeile drinnen und draußen (Easton: 10 bis 15 % im Freien).':'Stark vorderlastig. Stabil, verliert aber auf weite Distanzen mehr Höhe.';
     const x=v=>20+v/fl*360,mid=x(fl/2),bal=x(Math.max(0,Math.min(fl,fb)));
     $('oArrow').innerHTML=`<line x1="20" y1="34" x2="380" y2="34" stroke="currentColor" stroke-width="4"/>
       <path d="M380 28 L396 34 L380 40Z" fill="currentColor"/>
@@ -358,9 +477,10 @@ function calc(){
       <text x="${mid}" y="9" font-size="11" text-anchor="middle" fill="var(--mute)">Mitte</text>
       <path d="M${bal-7} 58 L${bal} 46 L${bal+7} 58Z" fill="var(--blue)"/>`;
   }
+  const tt=num('uTop'),tb=num('uBot');
+  $('uTiller').textContent=isFinite(tt)&&isFinite(tb)?`Tillerdifferenz oben minus unten: ${f1(tt-tb)} mm.`:'';
   save();
 }
-
 document.addEventListener('input',e=>{
   if(e.target.id==='sFinger')st.linkF=false;
   if(e.target.id==='sLen')st.linkL=false;
@@ -369,79 +489,93 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{if(fields.includes(e.target.id))calc()});
 document.addEventListener('click',e=>{const r=e.target.closest('[data-relink]');if(r){st[r.dataset.relink]=true;calc()}});
 
-// Anleitung
+/* ---------- Anleitung ---------- */
 const PH=[
- {n:'Aufbau',s:[
-  ['Wurfarme prüfen','Beide Wurfarme müssen das gleiche Zuggewicht und die gleiche Länge haben (Aufdruck). Auf Risse, abstehende Laminatschichten und verdrehte Spitzen prüfen. Bei Gebrauchtware besonders genau hinsehen.'],
-  ['Wurfarme ins ILF-Mittelteil einsetzen','Wurfarm-Fuß in die Aufnahme schieben, bis er einrastet. Zuggewichts- und Tillerschrauben zunächst in Werkseinstellung lassen bzw. beide gleich weit eindrehen. Die Sehnenschlaufen liegen in den Kerben der Wurfarmspitzen.'],
-  ['Sehne nur mit Spannschnur aufziehen','Recurve immer mit einer Spannschnur (Bowstringer) spannen, nie über das Bein. Danach kontrollieren, ob beide Schlaufen sicher in den Kerben sitzen.','Ohne Spannschnur können Wurfarme verdrehen oder brechen.'],
-  ['Standhöhe einstellen','Abstand vom tiefsten Punkt des Griffs zur Sehne messen. Für 70"-Recurves liegt er meist bei etwa 21 bis 23,5 cm, maßgeblich ist die Herstellerangabe. Höher durch Eindrehen der Sehne, niedriger durch Ausdrehen.'],
-  ['Tiller kontrollieren','Abstand Sehne zu Wurfarmansatz oben und unten senkrecht messen. Oben ist der Wert meist 3 bis 6 mm größer (positiver Tiller). Werte notieren.'],
-  ['Pfeilauflage und Button montieren','Auflage so ankleben, dass der Pfeil mittig über dem Button-Loch liegt. Button eindrehen, Federspannung zunächst mittel.'],
-  ['Nockpunkt setzen','Mit einem Bogenwinkel einen Startpunkt etwa 9 bis 12 mm über der Waagerechten zur Auflage markieren und den Nockpunkt dort befestigen. Feineinstellung später über den Blankschafttest.'],
-  ['Centershot einstellen','Bogen von hinten betrachten und Sehne mittig über die Wurfarme legen. Bei Rechtshändern liegt die Pfeilspitze knapp links der Sehne. Das Einstellen erfolgt über den Button.'],
-  ['Visier montieren','Visier anschrauben und für die erste Distanz grob mittig einstellen. Einsteiger schießen anfangs oft ganz ohne Visier, um sich auf den Schussablauf zu konzentrieren.']
- ]},
- {n:'Sicherheit',s:[
-  ['Niemals leer schießen','Den Bogen nie ohne Pfeil ausziehen und lösen. Die Energie geht dann in die Wurfarme und kann den Bogen zerstören.','Leerschuss kann Bogen und Schützen verletzen.'],
-  ['Nur auf freigegebener Bahn','Nur schießen, wenn das Kommando zum Schießen gegeben ist und niemand vor der Schießlinie steht. Pfeil nur in Richtung Scheibe auflegen.'],
-  ['Ausrüstung vor jedem Training prüfen','Sehne auf Ausfransungen, Nocken auf Risse, Carbonpfeile durch leichtes Biegen auf Brüche prüfen. Beschädigte Pfeile sofort aussortieren.'],
-  ['Schutzausrüstung tragen','Armschutz und Fingertab bzw. Schießhandschuh tragen. Optional Brustschutz, vor allem bei weiter Kleidung.'],
-  ['Pfeile sicher ziehen','Nicht vor der Scheibe stehen, wenn jemand Pfeile zieht. Eine Hand an die Scheibe, mit der anderen den Pfeil nah am Scheibenmaterial gerade herausziehen.'],
-  ['Nach dem Training entspannen','Den Recurve nach dem Training abspannen und liegend oder hängend lagern, nicht in der Sonne oder im heißen Auto.']
- ]},
- {n:'Schussablauf',s:[
-  ['Stand','Schulterbreit, quer zur Scheibe, Gewicht gleichmäßig auf beiden Füßen. Gleicher Stand bei jedem Schuss (Fußpositionen markieren).'],
-  ['Einnocken','Pfeil unter dem Nockpunkt einnocken, die Leitfeder zeigt bei Recurves vom Bogen weg.'],
-  ['Griff und Haken','Bogenhand locker an den Griff legen, Druck auf den Daumenballen. Zugfinger mediterran: Zeigefinger über dem Pfeil, Mittel- und Ringfinger darunter, Sehne im ersten Fingergelenk.'],
-  ['Kopf und Anheben','Kopf zur Scheibe drehen und dann ruhig halten. Bogen auf Zielhöhe anheben, Schultern bleiben unten.'],
-  ['Ausziehen','Gleichmäßig ausziehen, vor allem mit der Rückenmuskulatur. Der Zugarm-Ellbogen führt nach hinten und liegt am Ende etwa auf Pfeilhöhe.'],
-  ['Ankern','Immer derselbe Ankerpunkt: beim Visierschießen Zeigefinger unter dem Kinn, Sehne an Kinn und Nasenspitze.'],
-  ['Halten und Zielen','Spannung im Rücken halten, Visierpunkt ruhig auf das Gold legen. Nicht zu lange zielen, sonst ermüdet die Muskulatur.'],
-  ['Lösen','Zugfinger entspannen, nicht aktiv öffnen. Die Zughand gleitet am Hals nach hinten.'],
-  ['Nachhalten','Etwa zwei Sekunden in der Endposition bleiben, Bogenarm zeigt weiter zum Ziel. Erst dann absetzen.']
- ]},
- {n:'Feinabstimmung',s:[
-  ['Gruppen auf kurze Distanz','Auf 10 bis 18 m Gruppen schießen, bis der Ablauf halbwegs gleichmäßig ist. Ohne reproduzierbaren Schussablauf ist Tuning sinnlos.'],
-  ['Blankschafttest vorbereiten','Zwei bis drei Pfeile ohne Federn, sonst identisch. Auf 18 m zuerst befiederte, dann blanke Pfeile auf denselben Punkt schießen.'],
-  ['Höhe auswerten (Nockpunkt)','Blanke Pfeile sitzen höher als die Gruppe: Nockpunkt zu tief, nach oben setzen. Sitzen sie tiefer: Nockpunkt nach unten setzen.'],
-  ['Seite auswerten (Spine)','Bei Rechtshändern gilt: Blanke Pfeile sitzen links der Gruppe, dann ist der Pfeil zu steif. Rechts der Gruppe ist der Pfeil zu weich. Für Linkshänder gilt es spiegelverkehrt.'],
-  ['Korrigieren','Zu steif: schwerere Spitze, mehr Zuggewicht, Buttonfeder weicher. Zu weich: leichtere Spitze, Pfeil kürzen oder weniger Zuggewicht, Buttonfeder härter. Immer nur eine Änderung zur Zeit.'],
-  ['Ergebnis dokumentieren','Standhöhe, Tiller, Nockpunkt, Buttonspannung und Visiermarken notieren. So lässt sich das Setup nach einem Sehnen- oder Wurfarmwechsel schnell wiederherstellen.']
- ]},
- {n:'Intuitiv (Video)',src:['Grundtechnik intuitiv Bogenschießen für Einsteiger (Intuitiv Bogenschießen Coaching, YouTube)','https://www.youtube.com/watch?v=K6PqQardl7k'],s:[
-  ['Schutz anlegen','Fingertab oder Schießhandschuh schützt die Zugfinger. Dazu ein Armschutz oder eng anliegende Kleidung am Bogenarm, denn eine Sehne, die gegen den Unterarm schlägt, ist sehr schmerzhaft.'],
-  ['Stand','Füße etwa schulterbreit, ein etwas engerer Stand ist beim intuitiven Schießen kein Problem. Die Linie zwischen beiden Schultern zeigt zum Ziel. Rücken gerade, kein Hohlkreuz, nicht nach vorn beugen. Beine gestreckt, aber nicht durchgedrückt.'],
-  ['Immer am Nockpunkt einnocken','Der Pfeil wird direkt unter dem Nockpunkt eingenockt und schließt oben mit ihm ab. Ohne festen Nockpunkt sitzt der Pfeil jedes Mal anders, fliegt unruhig mit auf und ab schlagendem Ende, und saubere Treffer sind kaum möglich.'],
-  ['Nockpunkt zum Start setzen','Als Ausgangslage steht der Pfeil etwa im rechten Winkel zur Sehne. Dann Probeschüsse machen und den Nockpunkt bei Bedarf um ein bis zwei Millimeter nach oben oder unten versetzen, bis der Pfeil gerade fliegt.'],
-  ['Pfeilauflage wählen','Geschossen wird über das Bogenfenster oder über eine Auflage. Für Anfänger ist eine einfache Kunststoffauflage eine gute Wahl, weil der Pfeil beim Ausziehen nicht so leicht herunterrutscht.'],
-  ['Sehnengriff','Mediterran (ein Finger über dem Pfeil, zwei darunter) oder alle Finger unter dem Pfeil, wie es viele intuitive Schützen machen. Die Sehne liegt etwa im ersten Fingergelenk. Nicht zu weit hinten greifen: Das Ausziehen wird schwer und die Sehne braucht beim Lösen zu lange über die Finger. Nicht nur mit den Fingerspitzen greifen.'],
-  ['Bogenhand locker','Den Griff locker halten und nicht verkrampfen. Wer den Griff festklammert, verdreht den Bogen beim Lösen. Den Bogen aber auch nicht mit völlig offener Hand schießen.'],
-  ['Bogenarm und Handgelenk','Das Handgelenk bleibt in einer natürlichen, stabilen Stellung. Wird die Hand zu weit nach außen gedreht, verkrampft der Arm und die Sehne kann ihn treffen. Zu weit nach innen gedreht, verschiebt sich der Druck auf den Daumen und der Griff verändert sich von Schuss zu Schuss.'],
-  ['Ausziehen','Bogen heben und ausziehen, entweder in einer fließenden, halbkreisförmigen Bewegung oder zuerst den Bogen senkrecht ausrichten und dann ziehen. Beides ist möglich, wichtig ist, dass der Ablauf jedes Mal gleich ist.'],
-  ['Fester Ankerpunkt','Die Zughand kommt bei jedem Schuss an exakt dieselbe Stelle am Kopf, zum Beispiel mit einem Finger im Mundwinkel und dem Daumen an einem festen Punkt am Kieferknochen. Welcher Anker es wird, ist individuell. Ausprobieren, dann dabei bleiben und nicht alle paar Wochen wechseln.'],
-  ['Ankern: lang genug, nicht zu lang','Kurz im Anker bleiben, bis das Ziel erfasst ist, aber nicht so lange, dass die Muskulatur ermüdet und zu zittern beginnt.'],
-  ['Lösen','Im Anker einfach die Zugfinger entspannen. Die Hand nicht bewusst nach hinten oder zur Seite wegreißen und nicht ruckartig öffnen. Gleitet die Hand durch die freiwerdende Spannung ein Stück nach hinten, ist das in Ordnung.'],
-  ['Nachhalten','Beim Lösen nicht die gesamte Spannung fallen lassen. Bogenarm und Körper bleiben noch einen Moment in der Schussposition.'],
-  ['Richtig üben','Anfangs auf kurze Distanz von 5 bis 10 m und auf ebener Fläche üben, bis die Grundtechnik halbwegs sitzt. Weite Distanzen und steile Schusswinkel erst später und nur zur Abwechslung einbauen.']
- ]}
+{n:'Vorbereitung',i:'Bevor Pfeile und Wurfarme gekauft werden: Körpermaße, Zuggewicht und Auge klären. Fehler hier lassen sich später durch kein Tuning ausgleichen.',s:[
+ {id:'v-auge',t:'Dominantes Auge bestimmen',d:'Mit beiden Händen vor sich ein kleines Dreieck bilden, mit beiden offenen Augen ein entferntes Objekt darin anvisieren. Dann abwechselnd ein Auge schließen. Das Auge, mit dem das Objekt im Dreieck bleibt, ist dominant.',ok:'Rechtshänder mit rechtem Leitauge schießen einen Rechtshandbogen (Bogen in der linken Hand). Bei Linksdominanz mit dem Trainer klären, ob ein Linkshandbogen sinnvoller ist.'},
+ {id:'v-auszug',t:'Auszugslänge ermitteln',d:'Schnell geschätzt: Armspannweite in Zoll ÷ 2,5 (Rechner oben). Genau: Im Verein mit einem leichten Bogen und einem Messpfeil in den Anker ziehen lassen und am Mittelteil ablesen. Diesen Wert im Rechner oben eintragen.',fig:'span',err:'Die Auszugslänge wird anfangs oft zu kurz gemessen, weil die Schultern noch nicht richtig arbeiten. Nach einigen Wochen Training nachmessen.'},
+ {id:'v-gewicht',t:'Passendes Zuggewicht wählen',d:'Für erwachsene Einsteiger gelten etwa 20 bis 30 lbs auf den Fingern als üblich. Maßgeblich ist das Zuggewicht bei Ihrer Auszugslänge, nicht der Aufdruck (Rechner oben). Test: 10 Schuss hintereinander sauber ausziehen und kurz halten, ohne dass der Bogenarm zittert oder der Bogen nach oben gezogen werden muss.',w:'Zu hohes Zuggewicht ist der häufigste Einsteigerfehler. Es verdirbt die Technik und belastet Schulter und Ellbogen.'},
+ {id:'v-bogen',t:'Bogenlänge prüfen',d:'Richtwerte: 66" bis 26½" Auszug, 68" bis 29", 70" ab 29". Ein 25"-Mittelteil ergibt mit mittleren Wurfarmen 68", mit langen 70".'},
+ {id:'v-pfeile',t:'Pfeile passend kaufen',d:'Spine aus dem Rechner oben, Länge mindestens bis 1" vor die Auflage im Vollauszug, Gesamtgewicht mindestens 5 grain je lb Zuggewicht. Für den Anfang robuste Carbon- oder Aluminium-Carbon-Pfeile mit Kunststoffnocken und Federn bzw. Vanes; lieber 8 bis 12 Stück gleicher Bauart.',w:'Ein zu kurzer Pfeil kann im Vollauszug von der Auflage rutschen und in die Bogenhand geschossen werden.'}
+]},
+{n:'Aufbau',i:'Aufbau und Grundeinstellung eines ILF-Recurve. Die Werte sind Startwerte nach dem Easton-Tuningleitfaden; Herstellerangaben haben Vorrang.',s:[
+ {id:'a-arme',t:'Wurfarme prüfen',d:'Beide Wurfarme müssen gleiche Zuggewichts- und Längenangabe tragen. Auf Risse, abstehende Laminatschichten, Druckstellen und verdrehte Spitzen prüfen. Den oberen Wurfarm erkennt man an der Beschriftung bzw. am Aufdruck „Top“.',w:'Beschädigte Wurfarme nie aufspannen: Sie können beim Ausziehen brechen.'},
+ {id:'a-ilf',t:'Wurfarme einsetzen und Schrauben einstellen',d:'Wurfarmfuß in die ILF-Aufnahme schieben, bis er hörbar einrastet. Beide Wurfarmschrauben gleich weit eindrehen. Als Arbeitsbereich gelten bei vielen ILF-Mittelteilen etwa 15 bis 20 mm Abstand zwischen Schraubenkopf-Auflage und Mittelteil; weiter herausgedreht verliert die Aufnahme Halt.',ok:'Beide Arme sitzen spielfrei, beide Schrauben stehen gleich weit heraus.'},
+ {id:'a-sehne',t:'Sehne nur mit Spannschnur aufziehen',d:'Spannschnur mit Tasche und Sattel über die Wurfarmspitzen legen, auf die Schnur treten, Griff nach oben ziehen und die obere Schlaufe in die Kerbe schieben. Danach prüfen, ob beide Schlaufen sauber in den Kerben liegen und die Sehne mittig über beide Wurfarme läuft.',w:'Nie über das Bein oder den Fuß spannen. Wurfarme können verdrehen oder brechen.'},
+ {id:'a-stand',t:'Standhöhe einstellen',d:'Vom tiefsten Punkt des Griffs bis zur Sehne messen. Easton nennt als Startwerte für 68" etwa 21,6 bis 22,2 cm und für 70" etwa 21,7 bis 22,5 cm; die Angabe des Bogenherstellers geht vor. Am unteren Ende beginnen, Sehne abspannen und jeweils 3 bis 4 Verdrehungen hinzufügen, bis der Bogen am ruhigsten und leisesten schießt.',fig:'brace',ok:'Der Schuss fühlt sich ruhig an, ohne Brummen oder Schlag in der Bogenhand.'},
+ {id:'a-tiller',t:'Tiller messen',d:'Senkrecht von der Sehne zum Ansatz des Wurfarms messen, oben und unten. Üblich ist ein positiver Tiller: oben etwa 3 bis 6 mm mehr als unten, je nach Hersteller und Schießstil. Werte im Bereich „Mein Setup“ notieren.',fig:'brace',err:'Wird über die Tillerschrauben verstellt, ändert sich auch das Zuggewicht. Beide Schrauben deshalb gegenläufig um gleiche Beträge drehen, wenn das Gesamtgewicht gleich bleiben soll.'},
+ {id:'a-auflage',t:'Pfeilauflage und Button montieren',d:'Klebeauflage so setzen, dass der Pfeil mittig über dem Button-Loch liegt. Von oben gesehen darf der Auflagenarm nicht über die Außenseite des Pfeils hinausragen. Button eindrehen, Federspannung zunächst mittel.',ok:'Der Pfeil liegt stabil, berührt den Button mittig und wird vom Auflagearm sicher gehalten.'},
+ {id:'a-nock',t:'Nockpunkt setzen',d:'Mit Bogenwinkel auf Sehne und Auflage den rechten Winkel bestimmen. Easton empfiehlt für Recurve mit Fingern einen Startwert von etwa 13 mm (½") über dieser Waagerechten; viele Trainer starten bei 10 bis 13 mm. Klemm-Nockpunkt oberhalb des Pfeils setzen, später per Blankschafttest feinjustieren.',fig:'nock',err:'Nockpunkt zu tief: Der Pfeil springt hoch und streift die Auflage. Zu hoch: Er taucht ab.'},
+ {id:'a-nocken',t:'Nockensitz prüfen',d:'Pfeil einnocken, Bogen waagerecht halten und mit dem Finger 2,5 bis 5 cm neben dem Nock leicht auf die Mittelwicklung tippen. Der Pfeil soll sich lösen. Hält er fest, ist der Nock zu stramm; fällt er schon beim Hängen ab, zu locker.',ok:'Der Pfeil hält sein Eigengewicht, löst sich aber bei einem leichten Tipp.'},
+ {id:'a-center',t:'Centershot einstellen',d:'Bogen gespannt von hinten betrachten, Sehne auf die Mitte beider Wurfarme ausrichten. Den Button so weit herein- oder herausdrehen, dass die Pfeilspitze bei Rechtshändern 1,6 bis 3,2 mm links der Sehne liegt.',fig:'center'},
+ {id:'a-visier',t:'Visier montieren (optional)',d:'Visier anschrauben, Korn grob mittig. Für die ersten Wochen genügt eine Distanz. Wer intuitiv schießen will, lässt das Visier weg.'}
+]},
+{n:'Sicherheit',i:'Diese Regeln gelten auf jedem Platz. Im Verein kommen die Platzordnung und die Kommandos der Schießleitung hinzu.',s:[
+ {id:'s-leer',t:'Niemals leer schießen',d:'Den Bogen nie ohne Pfeil ausziehen und lösen. Die Energie, die sonst der Pfeil aufnimmt, geht dann in Wurfarme und Mittelteil.',w:'Ein Leerschuss kann Wurfarme brechen lassen und den Schützen verletzen. Hersteller schließen solche Schäden von der Garantie aus.'},
+ {id:'s-bahn',t:'Nur auf freigegebener Bahn',d:'Pfeil erst an der Schießlinie und nur in Richtung Scheibe einnocken. Nur schießen, wenn freigegeben ist und niemand vor der Linie steht. Hinter der Scheibe muss ein sicherer Fangbereich liegen.'},
+ {id:'s-sky',t:'Nicht nach oben ausziehen',d:'Den Bogen nie in Richtung Himmel ausziehen („Sky Drawing“). Wer das tun muss, um den Bogen überhaupt aufzubekommen, hat ein zu hohes Zuggewicht.',w:'Ein versehentlich gelöster Pfeil kann sonst weit über den Fangbereich hinausfliegen.'},
+ {id:'s-check',t:'Ausrüstung vor jedem Training prüfen',d:'Sehne auf Ausfransungen und lose Wicklungen, Nocken auf Risse, Carbonpfeile durch leichtes Biegen und Abklopfen auf Brüche prüfen. Beschädigte Pfeile sofort aussortieren und unbrauchbar machen.'},
+ {id:'s-schutz',t:'Schutzausrüstung tragen',d:'Armschutz und Fingertab bzw. Schießhandschuh tragen. Weite Kleidung und lange Haare zurücknehmen, gegebenenfalls Brustschutz.'},
+ {id:'s-ziehen',t:'Pfeile sicher ziehen',d:'Langsam zur Scheibe gehen, nie rennen. Seitlich der Pfeile stehen, eine Hand flach an die Scheibe, mit der anderen den Pfeil nah am Scheibenmaterial gerade herausziehen. Niemand steht dabei hinter oder direkt neben den Nocken.'},
+ {id:'s-lagern',t:'Nach dem Training entspannen und lagern',d:'Recurve nach dem Training abspannen, liegend oder hängend lagern. Nicht in der Sonne oder im heißen Auto liegen lassen. Sehne gelegentlich wachsen.'}
+]},
+{n:'Schussablauf',i:'Schussablauf für das Schießen mit Visier, angelehnt an die Einsteigerstufen von World Archery. Jeder Schritt soll bei jedem Schuss gleich ablaufen.',s:[
+ {id:'b-stand',t:'Stand',d:'Füße etwa schulterbreit, quer zur Scheibe, Gewicht gleichmäßig auf beiden Füßen. Knie gestreckt, aber nicht durchgedrückt, Becken gerade, kein Hohlkreuz. Fußposition mit Markierungen oder Fußabdruck-Plättchen festhalten.',fig:'stand'},
+ {id:'b-nock',t:'Einnocken',d:'Bogen waagerecht oder leicht nach unten halten, Pfeil auf die Auflage legen und unter dem Nockpunkt einnocken. Die Leitfeder (andersfarbig) zeigt vom Bogen weg.',ok:'Der Nock rastet hörbar ein und sitzt direkt unter dem Nockpunkt.'},
+ {id:'b-haken',t:'Sehnenhand (Haken)',d:'Drei Finger hakenförmig um die Sehne, mediterran: Zeigefinger über dem Pfeil, Mittel- und Ringfinger darunter. Die Sehne liegt im ersten Fingergelenk. Handrücken und Handgelenk bleiben entspannt, der Daumen locker.',fig:'grip',err:'Pfeil zwischen den Fingern einklemmen; dann fällt er von der Auflage.'},
+ {id:'b-hand',t:'Bogenhand',d:'Den Griff so in die Hand legen, dass der Druck auf dem Daumenballen liegt, nicht in der ganzen Handfläche. Finger locker, Knöchel etwa im 45-Grad-Winkel. Eine Finger- oder Bogenschlinge verhindert, dass der Bogen nach dem Schuss herunterfällt.',err:'Den Griff festklammern: Der Bogen verdreht sich beim Lösen, Pfeile streuen seitlich.'},
+ {id:'b-kopf',t:'Kopf zur Scheibe',d:'Kopf vor dem Anheben zur Scheibe drehen und danach nicht mehr bewegen. Der Kopf geht nicht zur Sehne, die Sehne kommt zum Kopf.'},
+ {id:'b-heben',t:'Anheben und Vorspannen',d:'Bogenarm auf Zielhöhe anheben, Schultern bleiben unten. Die Sehne dabei schon leicht vorspannen, sodass der Zugarm in Pfeilhöhe liegt.'},
+ {id:'b-ziehen',t:'Ausziehen',d:'Gleichmäßig ausziehen, vor allem mit der Rückenmuskulatur: Das Schulterblatt der Zugseite bewegt sich zur Wirbelsäule. Der Ellbogen führt nach hinten und liegt am Ende etwa auf Pfeilhöhe in Verlängerung des Pfeils.',fig:'pre',err:'Mit dem Bizeps ziehen und die Zugschulter hochziehen.'},
+ {id:'b-anker',t:'Ankern',d:'Immer derselbe Ankerpunkt: Zeigefinger unter dem Kinnknochen, Sehne an Kinnmitte und Nasenspitze. Der Anker muss fest und reproduzierbar sein.',fig:'anchor',ok:'Sehne berührt bei jedem Schuss dieselben Punkte an Kinn und Nase.'},
+ {id:'b-zielen',t:'Halten, Zielen und Weiterziehen',d:'Spannung im Rücken halten und während des Zielens leicht weiter aufbauen („Expansion“), damit der Zug nicht einschläft. Korn ruhig auf das Gold legen. Nach etwa 4 bis 6 Sekunden ohne sauberes Bild absetzen und neu beginnen.'},
+ {id:'b-loesen',t:'Lösen',d:'Die Zugfinger entspannen, nicht aktiv öffnen. Die Sehne schiebt die Finger beiseite, die Zughand gleitet durch die Rückenspannung am Hals entlang nach hinten.',err:'Hand ruckartig wegreißen oder die Finger aufschnappen lassen; das lenkt die Sehne seitlich ab.'},
+ {id:'b-nach',t:'Nachhalten',d:'Etwa zwei Sekunden in der Endposition bleiben: Bogenarm zeigt weiter zum Ziel, der Bogen kippt locker nach vorne in die Schlinge. Erst dann absetzen und den Schuss kurz auswerten.'}
+]},
+{n:'Feinabstimmung',i:'Tuning lohnt erst, wenn der Schussablauf halbwegs gleichmäßig ist. Immer nur eine Sache auf einmal ändern und nur bei Windstille testen.',s:[
+ {id:'f-gruppen',t:'Gleichmäßig gruppieren',d:'Auf 10 bis 18 m schießen, bis die meisten Pfeile eine Gruppe von etwa Handtellergröße bilden. Ohne reproduzierbaren Ablauf liefert jeder Tuningtest Zufallsergebnisse.'},
+ {id:'f-vorb',t:'Blankschafttest vorbereiten',d:'Zwei bis drei Pfeile ohne Befiederung vorbereiten, sonst identisch (gleiche Länge, Spitze, Nocke). Easton: zuerst drei befiederte Pfeile auf 14 bis 18 m (15 bis 20 Yards) schießen, dann zwei blanke mit demselben Zielpunkt.',w:'Blanke Pfeile fliegen unberechenbar. Nur auf einer großen Scheibe mit sicherem Hintergrund testen.'},
+ {id:'f-hoehe',t:'Höhe auswerten: Nockpunkt',d:'Blanke Pfeile sitzen höher als die Gruppe: Nockpunkt etwas nach oben setzen. Sie sitzen tiefer: Nockpunkt nach unten setzen. In Schritten von etwa 1 mm, bis blank und befiedert auf gleicher Höhe liegen; ein leicht tieferer Einschlag der blanken Pfeile ist oft gewünscht.',fig:'bare'},
+ {id:'f-seite',t:'Seite auswerten: Spine',d:'Für Rechtshänder: Blanke Pfeile links der Gruppe bedeuten, der Pfeil wirkt zu steif. Rechts der Gruppe wirkt er zu weich. Für Linkshänder gilt es spiegelverkehrt.',fig:'bare'},
+ {id:'f-korr',t:'Gezielt korrigieren',d:'Zu steif: Buttonfeder weicher, Zuggewicht erhöhen oder schwerere Spitze. Zu weich: Buttonfeder härter, Zuggewicht senken oder leichtere Spitze. Reicht das nicht, ist ein anderer Spinewert nötig.',err:'Mehrere Dinge gleichzeitig verändern; dann ist nicht mehr nachvollziehbar, was gewirkt hat.'},
+ {id:'f-weit',t:'Auf größere Distanz bestätigen',d:'Passt es auf 18 m, den Test auf 23 bis 27 m (25 bis 30 Yards) wiederholen. Dort zeigen sich kleine Abweichungen deutlicher.'},
+ {id:'f-doku',t:'Ergebnis dokumentieren',d:'Standhöhe, Tiller, Nockpunkt, Buttoneinstellung und Visiermarken im Bereich „Mein Setup“ eintragen.'}
+]},
+{n:'Intuitiv (Video)',i:'Grundtechnik für das intuitive Schießen ohne Visier, zusammengefasst aus einem Einsteigervideo und um Details ergänzt. Entscheiden Sie sich am Anfang für einen Stil (mit Visier oder intuitiv) und wechseln Sie nicht hin und her.',src:['Grundtechnik intuitiv Bogenschießen für Einsteiger (Intuitiv Bogenschießen Coaching, YouTube)','https://www.youtube.com/watch?v=K6PqQardl7k'],s:[
+ {id:'i-schutz',t:'Schutz anlegen',d:'Fingertab oder Schießhandschuh für die Zugfinger, Armschutz oder eng anliegende Kleidung am Bogenarm. Eine Sehne, die gegen den Unterarm schlägt, ist sehr schmerzhaft.'},
+ {id:'i-stand',t:'Stand',d:'Füße etwa schulterbreit; ein etwas engerer Stand ist beim intuitiven Schießen kein Problem. Die Schulterlinie zeigt zum Ziel. Rücken gerade, kein Hohlkreuz, nicht nach vorne beugen. Beine gestreckt, aber nicht durchgedrückt.',fig:'stand'},
+ {id:'i-nock',t:'Immer am Nockpunkt einnocken',d:'Der Pfeil wird direkt unter dem Nockpunkt eingenockt. Ohne festen Nockpunkt sitzt er jedes Mal anders, fliegt mit auf- und abschlagendem Ende, und saubere Treffer sind kaum möglich.',fig:'nock'},
+ {id:'i-nockstart',t:'Nockpunkt zum Start setzen',d:'Ausgangslage: Pfeil etwa im rechten Winkel zur Sehne bzw. leicht darüber. Mit Probeschüssen prüfen und den Nockpunkt in Schritten von 1 bis 2 mm versetzen, bis der Pfeil gerade fliegt.'},
+ {id:'i-auflage',t:'Pfeilauflage wählen',d:'Für Anfänger ist eine einfache Kunststoffauflage gut geeignet, weil der Pfeil beim Ausziehen nicht so leicht herunterrutscht. Schießen über das Bogenfenster mit Fell- oder Lederauflage ist ebenfalls möglich.'},
+ {id:'i-griff',t:'Sehnengriff',d:'Mediterran oder alle drei Finger unter dem Pfeil, wie viele intuitive Schützen. Die Sehne liegt etwa im ersten Fingergelenk. Zu weit hinten gegriffen wird das Lösen langsam und unsauber; nur mit den Fingerspitzen gegriffen rutscht die Sehne ab.',fig:'grip'},
+ {id:'i-hand',t:'Bogenhand locker',d:'Den Griff locker halten und nicht verkrampfen, sonst verdreht sich der Bogen beim Lösen. Den Bogen aber auch nicht mit völlig offener Hand schießen.'},
+ {id:'i-arm',t:'Bogenarm und Handgelenk',d:'Handgelenk in natürlicher, stabiler Stellung. Zu weit nach außen gedreht verkrampft der Arm und die Sehne kann ihn treffen. Zu weit nach innen gedreht verlagert sich der Druck auf den Daumen.'},
+ {id:'i-ziehen',t:'Ausziehen',d:'Entweder in einer fließenden, bogenförmigen Bewegung oder zuerst den Bogen senkrecht ausrichten und dann ziehen. Beides ist möglich; der Ablauf muss nur bei jedem Schuss gleich sein.'},
+ {id:'i-anker',t:'Fester Ankerpunkt',d:'Die Zughand kommt bei jedem Schuss an exakt dieselbe Stelle, zum Beispiel Zeige- oder Mittelfinger im Mundwinkel und der Daumen an einem festen Punkt am Kieferknochen. Ausprobieren, dann dabei bleiben und nicht alle paar Wochen wechseln.',fig:'anchor'},
+ {id:'i-dauer',t:'Ankern: lang genug, nicht zu lang',d:'Im Anker bleiben, bis das Ziel erfasst ist, aber nicht so lange, dass die Muskulatur ermüdet und zittert.'},
+ {id:'i-loesen',t:'Lösen',d:'Im Anker einfach die Zugfinger entspannen. Die Hand nicht bewusst nach hinten oder zur Seite wegreißen. Gleitet sie durch die freiwerdende Spannung ein Stück nach hinten, ist das in Ordnung.'},
+ {id:'i-nach',t:'Nachhalten',d:'Beim Lösen nicht die gesamte Spannung fallen lassen. Bogenarm und Körper bleiben noch einen Moment in der Schussposition.'},
+ {id:'i-ueben',t:'Richtig üben',d:'Anfangs auf 5 bis 10 m und auf ebener Fläche üben, bis die Grundtechnik halbwegs sitzt. Weite Distanzen und steile Schusswinkel erst später und nur zur Abwechslung.'}
+]}
 ];
+const all=PH.reduce((a,p)=>a+p.s.length,0);
 function drawSteps(){
-  $('phaseTabs').innerHTML=PH.map((p,i)=>{const d=p.s.filter((_,j)=>st.done[i+'-'+j]).length;return `<button type="button" role="tab" aria-selected="${i==st.phase}" data-ph="${i}">${p.n} (${d}/${p.s.length})</button>`}).join('');
+  if(st.phase>=PH.length)st.phase=0;
+  $('phaseTabs').innerHTML=PH.map((p,i)=>{const d=p.s.filter(s=>st.done2[s.id]).length;return `<button type="button" role="tab" aria-selected="${i==st.phase}" data-ph="${i}">${p.n} (${d}/${p.s.length})</button>`}).join('');
   const p=PH[st.phase];
-  $('stepList').innerHTML=p.s.map((s,j)=>{const k=st.phase+'-'+j,on=!!st.done[k];return `<li class="${on?'done':''}"><input type="checkbox" id="cb${k}" data-k="${k}" ${on?'checked':''} aria-label="${s[0]} erledigt"><div><h3><label for="cb${k}" style="all:unset;cursor:pointer">${j+1}. ${s[0]}</label></h3><p>${s[1]}</p>${s[2]?`<p class="warn">${s[2]}</p>`:''}</div></li>`}).join('');
+  $('phaseIntro').textContent=p.i;
+  $('stepList').innerHTML=p.s.map((s,j)=>{const on=!!st.done2[s.id];return `<li class="${on?'done':''}"><input type="checkbox" id="cb-${s.id}" data-k="${s.id}" ${on?'checked':''} aria-label="${s.t} erledigt"><div><h3><label for="cb-${s.id}" style="all:unset;cursor:pointer">${j+1}. ${s.t}</label></h3><p>${s.d}</p>${s.ok?`<p class="ok"><span class="tag">Richtig, wenn:</span> ${s.ok}</p>`:''}${s.err?`<p><span class="tag">Häufiger Fehler:</span> ${s.err}</p>`:''}${s.w?`<p class="warn">${s.w}</p>`:''}${s.fig?fig(s.fig):''}</div></li>`}).join('');
   $('stepSrc').innerHTML=p.src?`Quelle: <a href="${p.src[1]}" target="_blank" rel="noopener">${p.src[0]}</a>. Zusammengefasst, nicht wörtlich.`:'';
-  const all=PH.reduce((a,p)=>a+p.s.length,0),dn=Object.values(st.done).filter(Boolean).length;
+  const dn=PH.reduce((a,p)=>a+p.s.filter(s=>st.done2[s.id]).length,0);
   $('oProg').textContent=`${dn} von ${all} Schritten erledigt`;
   $('oProgBar').style.width=(dn/all*100)+'%';
   save();
 }
 $('phaseTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b){st.phase=+b.dataset.ph;drawSteps()}});
-$('stepList').addEventListener('change',e=>{const k=e.target.dataset.k;if(k){st.done[k]=e.target.checked;drawSteps()}});
-$('resetSteps').addEventListener('click',()=>{PH[st.phase].s.forEach((_,j)=>delete st.done[st.phase+'-'+j]);drawSteps()});
+$('stepList').addEventListener('change',e=>{const k=e.target.dataset.k;if(k){st.done2[k]=e.target.checked;drawSteps()}});
+$('resetSteps').addEventListener('click',()=>{PH[st.phase].s.forEach(s=>delete st.done2[s.id]);drawSteps()});
 
 calc();drawSteps();
-
 // Sichern und Laden
 const msg=t=>{$('bMsg').textContent=t};
 $('bSave').addEventListener('click',async()=>{
@@ -461,7 +595,7 @@ $('bLoad').addEventListener('change',async e=>{
   try{
     const j=JSON.parse(await f.text());
     if(!j||j.app!=='recurve-werkstatt'||typeof j.data!=='object')throw new Error('format');
-    st={...defaults,...j.data,done:{...(j.data.done||{})}};
+    st={...defaults,...j.data,done2:{...(j.data.done2||{})}};delete st.done;
     fields.forEach(id=>{$(id).value=st[id]});
     calc();drawSteps();
     msg('Setup geladen'+(j.saved?' (gesichert am '+new Date(j.saved).toLocaleDateString('de-DE')+')':'')+'.');
