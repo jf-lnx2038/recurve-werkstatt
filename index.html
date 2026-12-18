@@ -224,6 +224,7 @@ header nav a:hover{background:rgba(255,255,255,.22)}
     </div>
     <div class="phases scroll" role="tablist" id="phaseTabs"></div>
     <ol class="steps" id="stepList"></ol>
+    <p class="note" id="stepSrc" style="margin-top:12px"></p>
     <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button id="resetSteps" type="button">Häkchen dieser Phase zurücksetzen</button></div>
   </div>
 </section>
@@ -407,12 +408,29 @@ const PH=[
   ['Seite auswerten (Spine)','Bei Rechtshändern gilt: Blanke Pfeile sitzen links der Gruppe, dann ist der Pfeil zu steif. Rechts der Gruppe ist der Pfeil zu weich. Für Linkshänder gilt es spiegelverkehrt.'],
   ['Korrigieren','Zu steif: schwerere Spitze, mehr Zuggewicht, Buttonfeder weicher. Zu weich: leichtere Spitze, Pfeil kürzen oder weniger Zuggewicht, Buttonfeder härter. Immer nur eine Änderung zur Zeit.'],
   ['Ergebnis dokumentieren','Standhöhe, Tiller, Nockpunkt, Buttonspannung und Visiermarken notieren. So lässt sich das Setup nach einem Sehnen- oder Wurfarmwechsel schnell wiederherstellen.']
+ ]},
+ {n:'Intuitiv (Video)',src:['Grundtechnik intuitiv Bogenschießen für Einsteiger (Intuitiv Bogenschießen Coaching, YouTube)','https://www.youtube.com/watch?v=K6PqQardl7k'],s:[
+  ['Schutz anlegen','Fingertab oder Schießhandschuh schützt die Zugfinger. Dazu ein Armschutz oder eng anliegende Kleidung am Bogenarm, denn eine Sehne, die gegen den Unterarm schlägt, ist sehr schmerzhaft.'],
+  ['Stand','Füße etwa schulterbreit, ein etwas engerer Stand ist beim intuitiven Schießen kein Problem. Die Linie zwischen beiden Schultern zeigt zum Ziel. Rücken gerade, kein Hohlkreuz, nicht nach vorn beugen. Beine gestreckt, aber nicht durchgedrückt.'],
+  ['Immer am Nockpunkt einnocken','Der Pfeil wird direkt unter dem Nockpunkt eingenockt und schließt oben mit ihm ab. Ohne festen Nockpunkt sitzt der Pfeil jedes Mal anders, fliegt unruhig mit auf und ab schlagendem Ende, und saubere Treffer sind kaum möglich.'],
+  ['Nockpunkt zum Start setzen','Als Ausgangslage steht der Pfeil etwa im rechten Winkel zur Sehne. Dann Probeschüsse machen und den Nockpunkt bei Bedarf um ein bis zwei Millimeter nach oben oder unten versetzen, bis der Pfeil gerade fliegt.'],
+  ['Pfeilauflage wählen','Geschossen wird über das Bogenfenster oder über eine Auflage. Für Anfänger ist eine einfache Kunststoffauflage eine gute Wahl, weil der Pfeil beim Ausziehen nicht so leicht herunterrutscht.'],
+  ['Sehnengriff','Mediterran (ein Finger über dem Pfeil, zwei darunter) oder alle Finger unter dem Pfeil, wie es viele intuitive Schützen machen. Die Sehne liegt etwa im ersten Fingergelenk. Nicht zu weit hinten greifen: Das Ausziehen wird schwer und die Sehne braucht beim Lösen zu lange über die Finger. Nicht nur mit den Fingerspitzen greifen.'],
+  ['Bogenhand locker','Den Griff locker halten und nicht verkrampfen. Wer den Griff festklammert, verdreht den Bogen beim Lösen. Den Bogen aber auch nicht mit völlig offener Hand schießen.'],
+  ['Bogenarm und Handgelenk','Das Handgelenk bleibt in einer natürlichen, stabilen Stellung. Wird die Hand zu weit nach außen gedreht, verkrampft der Arm und die Sehne kann ihn treffen. Zu weit nach innen gedreht, verschiebt sich der Druck auf den Daumen und der Griff verändert sich von Schuss zu Schuss.'],
+  ['Ausziehen','Bogen heben und ausziehen, entweder in einer fließenden, halbkreisförmigen Bewegung oder zuerst den Bogen senkrecht ausrichten und dann ziehen. Beides ist möglich, wichtig ist, dass der Ablauf jedes Mal gleich ist.'],
+  ['Fester Ankerpunkt','Die Zughand kommt bei jedem Schuss an exakt dieselbe Stelle am Kopf, zum Beispiel mit einem Finger im Mundwinkel und dem Daumen an einem festen Punkt am Kieferknochen. Welcher Anker es wird, ist individuell. Ausprobieren, dann dabei bleiben und nicht alle paar Wochen wechseln.'],
+  ['Ankern: lang genug, nicht zu lang','Kurz im Anker bleiben, bis das Ziel erfasst ist, aber nicht so lange, dass die Muskulatur ermüdet und zu zittern beginnt.'],
+  ['Lösen','Im Anker einfach die Zugfinger entspannen. Die Hand nicht bewusst nach hinten oder zur Seite wegreißen und nicht ruckartig öffnen. Gleitet die Hand durch die freiwerdende Spannung ein Stück nach hinten, ist das in Ordnung.'],
+  ['Nachhalten','Beim Lösen nicht die gesamte Spannung fallen lassen. Bogenarm und Körper bleiben noch einen Moment in der Schussposition.'],
+  ['Richtig üben','Anfangs auf kurze Distanz von 5 bis 10 m und auf ebener Fläche üben, bis die Grundtechnik halbwegs sitzt. Weite Distanzen und steile Schusswinkel erst später und nur zur Abwechslung einbauen.']
  ]}
 ];
 function drawSteps(){
   $('phaseTabs').innerHTML=PH.map((p,i)=>{const d=p.s.filter((_,j)=>st.done[i+'-'+j]).length;return `<button type="button" role="tab" aria-selected="${i==st.phase}" data-ph="${i}">${p.n} (${d}/${p.s.length})</button>`}).join('');
   const p=PH[st.phase];
   $('stepList').innerHTML=p.s.map((s,j)=>{const k=st.phase+'-'+j,on=!!st.done[k];return `<li class="${on?'done':''}"><input type="checkbox" id="cb${k}" data-k="${k}" ${on?'checked':''} aria-label="${s[0]} erledigt"><div><h3><label for="cb${k}" style="all:unset;cursor:pointer">${j+1}. ${s[0]}</label></h3><p>${s[1]}</p>${s[2]?`<p class="warn">${s[2]}</p>`:''}</div></li>`}).join('');
+  $('stepSrc').innerHTML=p.src?`Quelle: <a href="${p.src[1]}" target="_blank" rel="noopener">${p.src[0]}</a>. Zusammengefasst, nicht wörtlich.`:'';
   const all=PH.reduce((a,p)=>a+p.s.length,0),dn=Object.values(st.done).filter(Boolean).length;
   $('oProg').textContent=`${dn} von ${all} Schritten erledigt`;
   $('oProgBar').style.width=(dn/all*100)+'%';
