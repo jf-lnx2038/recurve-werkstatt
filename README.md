@@ -4,10 +4,10 @@ Offline-fähige Web-App (PWA) mit Rechnern für Spinewert, Auszugslänge, Bogenl
 
 ## Veröffentlichen mit GitHub Pages
 
-1. Auf github.com ein neues Repository anlegen, z. B. `recurve-werkstat`, Sichtbarkeit **Public** (GitHub Pages ist im kostenlosen Tarif nur für öffentliche Repositories verfügbar).
+1. Auf github.com ein neues Repository anlegen, z. B. `recurve-werkstatt`, Sichtbarkeit **Public** (GitHub Pages ist im kostenlosen Tarif nur für öffentliche Repositories verfügbar).
 2. Im Repository **Add file > Upload files** wählen und den gesamten Inhalt dieses Ordners hochladen, einschließlich des Ordners `fonts`. Dann **Commit changes**.
 3. **Settings > Pages**: Unter *Build and deployment* als Quelle **Deploy from a branch** wählen, Branch **main**, Ordner **/ (root)**, speichern.
-4. Nach ein bis zwei Minuten ist die App erreichbar unter `https://<Benutzername>.github.io/recurve-werkstat/`.
+4. Nach ein bis zwei Minuten ist die App erreichbar unter `https://<Benutzername>.github.io/recurve-werkstatt/` (aktuell: https://jf-lnx2038.github.io/recurve-werkstatt/).
 
 ## Auf dem Handy installieren
 
